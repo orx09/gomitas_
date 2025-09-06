@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍭 Gomitas Enchiladas - Las Mejores del Barrio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">🍭 Gomitas Enchiladas</h1>
+                <p class="tagline">¡Las más sabrosas del barrio!</p>
+            </div>
+            <div class="cart-container">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">🌶️ ¡Gomitas que Pican Sabroso! 🌶️</h2>
+            <p class="hero-subtitle">Dulces, enchiladas y irresistibles - Solo $15 pesos la bolsita</p>
+            <div class="hero-decoration">
+                <span class="emoji-float">🍬</span>
+                <span class="emoji-float">🌶️</span>
+                <span class="emoji-float">😋</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">🛍️ Nuestros Productos</h2>
+            <div class="products-grid">
+                
+                <!-- Panditas -->
+                <div class="product-card" data-product="Panditas">
+                    <div class="product-image">
+                        <div class="product-emoji">🐼</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Panditas</h3>
+                        <p>Ositos gomosos que conquistarán tu paladar</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="panditas_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="panditas_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('panditas')">-</button>
+                            <span class="qty-display" id="panditas-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('panditas')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Panditas', 'panditas')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tiburoncitos -->
+                <div class="product-card" data-product="Tiburoncitos">
+                    <div class="product-image">
+                        <div class="product-emoji">🦈</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Tiburoncitos</h3>
+                        <p>Pequeños tiburones llenos de sabor</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="tiburoncitos_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="tiburoncitos_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('tiburoncitos')">-</button>
+                            <span class="qty-display" id="tiburoncitos-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('tiburoncitos')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Tiburoncitos', 'tiburoncitos')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Viboritas -->
+                <div class="product-card" data-product="Viboritas">
+                    <div class="product-image">
+                        <div class="product-emoji">🐍</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Viboritas</h3>
+                        <p>Serpientes dulces que te van a encantar</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="viboritas_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="viboritas_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('viboritas')">-</button>
+                            <span class="qty-display" id="viboritas-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('viboritas')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Viboritas', 'viboritas')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pingüinos -->
+                <div class="product-card" data-product="Pingüinos">
+                    <div class="product-image">
+                        <div class="product-emoji">🐧</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pingüinos</h3>
+                        <p>Adorables pingüinos de gomita</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="pinguinos_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="pinguinos_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('pinguinos')">-</button>
+                            <span class="qty-display" id="pinguinos-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('pinguinos')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Pingüinos', 'pinguinos')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Donitas -->
+                <div class="product-card" data-product="Donitas">
+                    <div class="product-image">
+                        <div class="product-emoji">🍩</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Donitas</h3>
+                        <p>Mini donas de gomita súper suaves</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="donitas_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="donitas_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('donitas')">-</button>
+                            <span class="qty-display" id="donitas-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('donitas')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Donitas', 'donitas')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dientes -->
+                <div class="product-card" data-product="Dientes">
+                    <div class="product-image">
+                        <div class="product-emoji">🦷</div>
+                        <div class="price-tag">$15</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dientes</h3>
+                        <p>Divertidos dientecitos de gomita</p>
+                        <div class="product-options">
+                            <label class="option-label">
+                                <input type="radio" name="dientes_type" value="normal" checked>
+                                <span class="option-btn">😊 Normal</span>
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="dientes_type" value="enchilada">
+                                <span class="option-btn">🌶️ Enchilada</span>
+                            </label>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty('dientes')">-</button>
+                            <span class="qty-display" id="dientes-qty">0</span>
+                            <button class="qty-btn" onclick="increaseQty('dientes')">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Dientes', 'dientes')">
+                            Agregar al Carrito 🛒
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Mi Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Tu carrito está vacío 😢</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: $<span id="cartTotal">0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()" disabled>
+                📱 Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>🍭 Gomitas Enchiladas - Las mejores del barrio 🌶️</p>
+            <p>📱 WhatsApp: 712-433-9422</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
